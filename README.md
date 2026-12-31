@@ -19,9 +19,10 @@ See the [About page](/about) for live, always-up-to-date country/resource counts
 ## How to Use This Site
 
 1. **Browse by Country** - Use the navigation menu or countries page to find resources in specific locations
-2. **Country Pages** - Each country page contains categorized links to relevant resources
-3. **Social Feed** - Follow official missing persons organizations' Facebook pages
-4. **External Links** - All links open in new tabs for easy reference
+2. **Search** - Use the search field in the header to jump straight to a country by name, common alias (e.g. "USA", "UK"), or resource name
+3. **Country Pages** - Each country page contains categorized links to relevant resources
+4. **Social Feed** - Follow official missing persons organizations' Facebook pages
+5. **External Links** - All links open in new tabs for easy reference
 
 ## International Resources
 
@@ -61,11 +62,11 @@ This site is built with:
 - **Vite** + **vite-ssg** - builds and prerenders every route to real static HTML at build time, for SEO/crawlability without needing a server
 - **Vue Router** - client-side routing
 - **Tailwind CSS v4** + **DaisyUI** - styling
-- **Pinia** - installed for future search/filter functionality
-- **Vitest** - unit tests (currently guards the integrity of the country/resource data)
+- **Pinia** - installed, not currently used
+- **Vitest** - unit tests (guards the integrity of the country/resource data, and the country-search matching logic)
 - **Playwright** - end-to-end tests (planned)
 
-Country/resource data lives in `src/data/countries.js` as a hand-maintained plain JS array, with a Vitest guard (`src/data/countries.spec.js`) checking every country has a valid `slug`/`name` and every resource has `name`/`url`/`description`.
+Country/resource data lives in `src/data/countries.js` as a hand-maintained plain JS array, with a Vitest guard (`src/data/countries.spec.js`) checking every country has a valid `slug`/`name` and every resource has `name`/`url`/`description`. Alternate country names (e.g. "Deutschland" for Germany) live separately in `src/data/countryAliases.js`, keyed by country slug. The search matching itself is a plain function (`src/data/countrySearch.js`) with its own unit tests - no search library, server, or tracking involved.
 
 ### Local Development
 
