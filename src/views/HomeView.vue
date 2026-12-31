@@ -2,9 +2,11 @@
 import { useHead } from '@unhead/vue'
 import { homeSections } from '@/data/homeSections.js'
 import ResourceCard from '@/components/ResourceCard.vue'
+import { SITE_URL } from '@/constants.js'
 
 useHead({
   title: 'Help Missing – Missing Persons Resources Worldwide',
+  link: [{ rel: 'canonical', href: `${SITE_URL}/` }],
   meta: [
     {
       name: 'description',
@@ -17,8 +19,8 @@ useHead({
       content:
         'A curated directory of missing persons databases, police resources, and support organizations from around the world.',
     },
-    { property: 'og:image', content: 'https://help-missing.netlify.app/og-image.png' },
-    { property: 'og:url', content: 'https://help-missing.netlify.app/' },
+    { property: 'og:image', content: `${SITE_URL}/og-image.png` },
+    { property: 'og:url', content: `${SITE_URL}/` },
     { property: 'og:type', content: 'website' },
   ],
 })

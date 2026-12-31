@@ -17,6 +17,12 @@
           Informational Website regarding missing people
         </p>
         <p>Copyright © {{new Date().getFullYear()}} - All right reserved</p>
+        <p>
+          Made by
+          <a href="https://yordanova.info" target="_blank" rel="noopener noreferrer" class="link link-hover">
+            Tsvetelina Yordanova
+          </a>
+        </p>
       </aside>
       <nav>
         <a href="https://github.com/LinaYorda/missing-persons-resources" target="_blank" rel="noopener noreferrer" class="link link-hover">
