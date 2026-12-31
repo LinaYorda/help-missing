@@ -21,8 +21,31 @@ function isActive(url) {
   return route.path.startsWith(url)
 }
 
+// --- Mobile nav menu ---
+const isMenuOpen = ref(false)
+const menuButtonRef = ref(null)
+
 function closeMenu() {
-  document.activeElement?.blur()
+  isMenuOpen.value = false
+}
+
+function closeMenuAndFocusButton() {
+  closeMenu()
+  menuButtonRef.value?.focus()
+}
+
+function toggleMenu() {
+  if (isMenuOpen.value) {
+    closeMenu()
+  } else {
+    isMenuOpen.value = true
+    closeMobileSearch()
+    closeDropdown()
+  }
+}
+
+function onMenuLinkClick() {
+  closeMenu()
 }
 
 // --- Country search ---
@@ -91,54 +114,73 @@ function onKeydown(event) {
       event.preventDefault()
       selectResult(results.value[activeIndex.value])
     }
-  } else if (event.key === 'Escape') {
-    event.preventDefault()
-    if (isMobileSearchOpen.value) {
-      closeMobileSearch()
-    } else {
-      closeDropdown()
-    }
   }
 }
 
 async function openMobileSearch() {
+  closeMenu()
   isMobileSearchOpen.value = true
   await nextTick()
   mobileInputRef.value?.focus()
 }
 
-function onDocumentMousedown(event) {
+function onDocumentPointerdown(event) {
   if (headerRef.value && !headerRef.value.contains(event.target)) {
+    closeMenu()
     closeDropdown()
     if (isMobileSearchOpen.value) closeMobileSearch()
   }
 }
 
-onMounted(() => document.addEventListener('mousedown', onDocumentMousedown))
-onBeforeUnmount(() => document.removeEventListener('mousedown', onDocumentMousedown))
+function onDocumentKeydown(event) {
+  if (event.key !== 'Escape') return
+  if (isMenuOpen.value) {
+    closeMenuAndFocusButton()
+  } else if (isMobileSearchOpen.value) {
+    closeMobileSearch()
+  } else if (isDropdownOpen.value) {
+    closeDropdown()
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', onDocumentPointerdown)
+  document.addEventListener('keydown', onDocumentKeydown)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', onDocumentPointerdown)
+  document.removeEventListener('keydown', onDocumentKeydown)
+})
 </script>
 
 <template>
   <header ref="headerRef" class="bg-neutral text-neutral-content shadow-sm sticky top-0 z-50">
     <div class="navbar container mx-auto px-4">
       <div class="navbar-start gap-2">
-        <div class="dropdown lg:hidden">
+        <div class="relative lg:hidden">
           <button
+            ref="menuButtonRef"
             type="button"
-            class="btn btn-ghost btn-circle"
+            class="btn btn-ghost btn-circle min-h-11 min-w-11 text-neutral-content hover:bg-neutral-content/10 hover:text-neutral-content focus-visible:outline-2 focus-visible:outline-neutral-content"
             aria-label="Open navigation menu"
-            aria-haspopup="menu"
+            :aria-expanded="isMenuOpen"
+            aria-controls="mobile-nav-menu"
+            @click="toggleMenu"
           >
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /> </svg>
           </button>
-          <ul tabindex="0" class="menu dropdown-content bg-base-100 text-base-content rounded-box z-1 mt-3 w-56 p-2 shadow">
+          <ul
+            v-if="isMenuOpen"
+            id="mobile-nav-menu"
+            class="absolute left-0 mt-3 w-56 p-2 bg-base-100 text-base-content rounded-box shadow z-50"
+          >
             <li v-for="navItem in navItems" :key="navItem.url">
               <RouterLink
                 :to="navItem.url"
                 :aria-current="isActive(navItem.url) ? 'page' : undefined"
-                class="text-base min-h-11 flex items-center"
+                class="text-base min-h-11 flex items-center rounded-field px-3 hover:bg-base-200"
                 :class="isActive(navItem.url) ? 'font-bold underline underline-offset-4' : ''"
-                @click="closeMenu"
+                @click="onMenuLinkClick"
               >{{ navItem.name}}</RouterLink>
             </li>
           </ul>
@@ -201,7 +243,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocumentMoused
 
         <button
           type="button"
-          class="btn btn-ghost btn-circle lg:hidden min-h-11 min-w-11"
+          class="btn btn-ghost btn-circle lg:hidden min-h-11 min-w-11 text-neutral-content hover:bg-neutral-content/10 hover:text-neutral-content focus-visible:outline-2 focus-visible:outline-neutral-content"
           aria-label="Search a country"
           @click="openMobileSearch"
         >
