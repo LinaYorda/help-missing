@@ -1,10 +1,12 @@
 <script setup>
 import { useHead } from '@unhead/vue'
 import { countries } from '@/data/countries.js'
+import { SITE_URL } from '@/constants.js'
 const totalResources = countries.reduce((sum, c) => sum + c.resources.length, 0)
 
 useHead({
   title: 'About – Help Missing',
+  link: [{ rel: 'canonical', href: `${SITE_URL}/about` }],
   meta: [
     {
       name: 'description',
@@ -15,8 +17,8 @@ useHead({
       property: 'og:description',
       content: 'About the Help Missing directory, how to use the site, and important safety information.',
     },
-    { property: 'og:image', content: 'https://help-missing.netlify.app/og-image.png' },
-    { property: 'og:url', content: 'https://help-missing.netlify.app/about' },
+    { property: 'og:image', content: `${SITE_URL}/og-image.png` },
+    { property: 'og:url', content: `${SITE_URL}/about` },
     { property: 'og:type', content: 'website' },
   ],
 })

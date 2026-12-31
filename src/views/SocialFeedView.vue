@@ -2,9 +2,11 @@
 import { onMounted } from 'vue'
 import { useHead } from '@unhead/vue'
 import { socialFeedPages} from "@/data/socialFeedPages.js";
+import { SITE_URL } from '@/constants.js'
 
 useHead({
   title: 'Social Feed – Help Missing',
+  link: [{ rel: 'canonical', href: `${SITE_URL}/social-feed` }],
   meta: [
     {
       name: 'description',
@@ -12,8 +14,8 @@ useHead({
     },
     { property: 'og:title', content: 'Social Feed – Help Missing' },
     { property: 'og:description', content: 'Follow official missing persons organizations on Facebook.' },
-    { property: 'og:image', content: 'https://help-missing.netlify.app/og-image.png' },
-    { property: 'og:url', content: 'https://help-missing.netlify.app/social-feed' },
+    { property: 'og:image', content: `${SITE_URL}/og-image.png` },
+    { property: 'og:url', content: `${SITE_URL}/social-feed` },
     { property: 'og:type', content: 'website' },
   ],
 })

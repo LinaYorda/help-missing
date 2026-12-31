@@ -4,6 +4,7 @@ import { useHead } from '@unhead/vue'
 import { countries} from "@/data/countries.js";
 import { useRoute, useRouter } from 'vue-router'
 import ResourceCard from "@/components/ResourceCard.vue";
+import { SITE_URL } from '@/constants.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -17,6 +18,9 @@ watchEffect(() => {
 
 useHead({
   title: () => `${country.value?.name ?? 'Country'} – Help Missing`,
+  link: [
+    { rel: 'canonical', href: () => `${SITE_URL}/countries/${country.value?.slug ?? ''}` },
+  ],
   meta: [
     {
       name: 'description',
@@ -29,10 +33,10 @@ useHead({
       content: () =>
         `Missing persons resources and databases for ${country.value?.name ?? 'this country'}.`,
     },
-    { property: 'og:image', content: 'https://help-missing.netlify.app/og-image.png' },
+    { property: 'og:image', content: `${SITE_URL}/og-image.png` },
     {
       property: 'og:url',
-      content: () => `https://help-missing.netlify.app/countries/${country.value?.slug ?? ''}`,
+      content: () => `${SITE_URL}/countries/${country.value?.slug ?? ''}`,
     },
     { property: 'og:type', content: 'website' },
   ],

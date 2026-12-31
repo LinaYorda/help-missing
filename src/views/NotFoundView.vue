@@ -1,5 +1,6 @@
 <script setup>
 import { useHead } from '@unhead/vue'
+import { SITE_URL } from '@/constants.js'
 
 useHead({
   title: 'Page Not Found – Help Missing',
@@ -10,8 +11,8 @@ useHead({
     },
     { property: 'og:title', content: 'Page Not Found – Help Missing' },
     { property: 'og:description', content: 'The page you are looking for could not be found.' },
-    { property: 'og:image', content: 'https://help-missing.netlify.app/og-image.png' },
-    { property: 'og:url', content: 'https://help-missing.netlify.app/404' },
+    { property: 'og:image', content: `${SITE_URL}/og-image.png` },
+    { property: 'og:url', content: `${SITE_URL}/404` },
     { property: 'og:type', content: 'website' },
   ],
 })

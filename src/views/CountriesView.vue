@@ -1,9 +1,11 @@
 <script setup>
 import { useHead } from '@unhead/vue'
 import {  countries } from "@/data/countries.js";
+import { SITE_URL } from '@/constants.js'
 
 useHead({
   title: 'Countries – Help Missing',
+  link: [{ rel: 'canonical', href: `${SITE_URL}/countries` }],
   meta: [
     {
       name: 'description',
@@ -11,8 +13,8 @@ useHead({
     },
     { property: 'og:title', content: 'Countries – Help Missing' },
     { property: 'og:description', content: 'Browse missing persons resources and databases by country.' },
-    { property: 'og:image', content: 'https://help-missing.netlify.app/og-image.png' },
-    { property: 'og:url', content: 'https://help-missing.netlify.app/countries' },
+    { property: 'og:image', content: `${SITE_URL}/og-image.png` },
+    { property: 'og:url', content: `${SITE_URL}/countries` },
     { property: 'og:type', content: 'website' },
   ],
 })
