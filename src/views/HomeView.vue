@@ -22,6 +22,14 @@ useHead({
     { property: 'og:image', content: `${SITE_URL}/og-image.png` },
     { property: 'og:url', content: `${SITE_URL}/` },
     { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: 'Help Missing – Missing Persons Resources Worldwide' },
+    {
+      name: 'twitter:description',
+      content:
+        'A curated directory of missing persons databases, police resources, and support organizations from around the world.',
+    },
+    { name: 'twitter:image', content: `${SITE_URL}/og-image.png` },
   ],
 })
 </script>

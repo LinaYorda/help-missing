@@ -20,6 +20,13 @@ useHead({
     { property: 'og:image', content: `${SITE_URL}/og-image.png` },
     { property: 'og:url', content: `${SITE_URL}/about` },
     { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: 'About – Help Missing' },
+    {
+      name: 'twitter:description',
+      content: 'About the Help Missing directory, how to use the site, and important safety information.',
+    },
+    { name: 'twitter:image', content: `${SITE_URL}/og-image.png` },
   ],
 })
 </script>
