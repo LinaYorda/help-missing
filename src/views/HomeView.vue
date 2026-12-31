@@ -53,7 +53,7 @@ useHead({
       <RouterLink
         v-if="section.slug && section.resources.length > 6"
         :to="`/countries/${section.slug}`"
-        class="btn btn-sm btn-warning btn-outline mt-2"
+        class="btn btn-sm btn-neutral btn-outline text-sm mt-2"
       >
         View all {{ section.resources.length }} resources ->
       </RouterLink>
