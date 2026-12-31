@@ -5,6 +5,7 @@ import { SITE_URL } from '@/constants.js'
 useHead({
   title: 'Page Not Found – Help Missing',
   meta: [
+    { name: 'robots', content: 'noindex' },
     {
       name: 'description',
       content: 'The page you are looking for could not be found.',
@@ -14,6 +15,10 @@ useHead({
     { property: 'og:image', content: `${SITE_URL}/og-image.png` },
     { property: 'og:url', content: `${SITE_URL}/404` },
     { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: 'Page Not Found – Help Missing' },
+    { name: 'twitter:description', content: 'The page you are looking for could not be found.' },
+    { name: 'twitter:image', content: `${SITE_URL}/og-image.png` },
   ],
 })
 </script>

@@ -39,6 +39,14 @@ useHead({
       content: () => `${SITE_URL}/countries/${country.value?.slug ?? ''}`,
     },
     { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: () => `${country.value?.name ?? 'Country'} – Help Missing` },
+    {
+      name: 'twitter:description',
+      content: () =>
+        `Missing persons resources and databases for ${country.value?.name ?? 'this country'}.`,
+    },
+    { name: 'twitter:image', content: `${SITE_URL}/og-image.png` },
   ],
 })
 </script>
